@@ -7,11 +7,15 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:smoke": "node tests/smoke.mjs",
+    "apk:sync": "npm run build && npx cap sync android"
   },
   "dependencies": {
     "@animate-ui/react": "^2.4.6",
     "@base-ui/react": "^1.9.0",
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
     "@fontsource-variable/geist": "^5.3.0",
     "@gsap/react": "^2.1.2",
     "@tailwindcss/vite": "^4.3.5",
@@ -28,6 +32,8 @@
     "voice-glow": "^0.5.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

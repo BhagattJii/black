@@ -54,8 +54,12 @@ export function companionReply(
   }
 
   const correction = rules.find((rule) => rule.test.test(text))
-  const wordMatch = text.match(/(?:meaning of|what is|what does|means)\s+([a-zA-Z]+)/i)
-  const word = wordMatch?.[1]?.toLowerCase()
+  const stopWords = new Set(["the", "a", "an", "this", "that", "your", "my", "word", "meaning"])
+  const wordMatch =
+    text.match(/meaning\s+of\s+([a-zA-Z]+)/i) ??
+    text.match(/(?:what does|what is|means?)\s+([a-zA-Z]+)/i)
+  const candidate = wordMatch?.[1]?.toLowerCase()
+  const word = candidate && !stopWords.has(candidate) ? candidate : undefined
 
   if (word && dictionary[word]) {
     const entry = dictionary[word]

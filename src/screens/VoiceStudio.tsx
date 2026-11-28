@@ -33,6 +33,8 @@ export function VoiceStudio({
   const [meter, setMeter] = useState(0)
   const recognitionRef = useRef<any>(null)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const watchdogRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const processedRef = useRef(false)
   const mic = useMicrophone()
 
   useEffect(() => {
@@ -43,6 +45,7 @@ export function VoiceStudio({
     return () => {
       recognitionRef.current?.stop?.()
       if (timerRef.current) clearTimeout(timerRef.current)
+      if (watchdogRef.current) clearTimeout(watchdogRef.current)
       stopSpeaking()
     }
   }, [])
@@ -50,6 +53,9 @@ export function VoiceStudio({
   const processUtterance = (raw: string) => {
     const text = raw.trim()
     if (!text) return
+    processedRef.current = true
+    if (watchdogRef.current) clearTimeout(watchdogRef.current)
+    watchdogRef.current = null
     setTranscript(text)
     const answer = companionReply(text, data.profile, data.settings.strictness, data.memory, turn)
     setReply(answer)
@@ -93,6 +99,7 @@ export function VoiceStudio({
       return
     }
     stopSpeaking()
+    processedRef.current = false
     setTranscript("")
     setMode("listening")
     void mic.start()
@@ -107,16 +114,23 @@ export function VoiceStudio({
         const text = event.results?.[0]?.[0]?.transcript ?? ""
         if (text) processUtterance(text)
       }
-      recognition.onend = () => {
+      const finishListening = () => {
+        if (watchdogRef.current) clearTimeout(watchdogRef.current)
+        watchdogRef.current = null
         mic.stop()
-        setMode((m) => (m === "listening" ? "idle" : m))
+        if (!processedRef.current) setMode("idle")
       }
-      recognition.onerror = () => {
-        mic.stop()
-        setMode("idle")
-      }
+      recognition.onend = finishListening
+      recognition.onerror = finishListening
       recognitionRef.current = recognition
       recognition.start()
+      // Some browsers expose SpeechRecognition but have no speech service.
+      watchdogRef.current = setTimeout(() => {
+        if (!processedRef.current) {
+          recognition.stop()
+          processUtterance(demoTurns[turn % demoTurns.length])
+        }
+      }, 2400)
     } else {
       // Browser without SpeechRecognition: deterministic local demo line.
       timerRef.current = setTimeout(() => processUtterance(demoTurns[turn % demoTurns.length]), 1800)
