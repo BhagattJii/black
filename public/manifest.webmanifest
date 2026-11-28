@@ -1,0 +1,17 @@
+{
+  "name": "Oris — English Voice Companion",
+  "short_name": "Oris",
+  "description": "A free AI English-speaking friend for Indian beginners. No login, local memory.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
