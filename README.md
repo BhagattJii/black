@@ -38,6 +38,16 @@ npm run build   # type-check + production build
 
 All data lives in `localStorage` under `oris.v1`. Settings → Backup exports a JSON file; Restore imports it; Reset clears everything. Nothing is uploaded.
 
+## Android APK
+
+GitHub Actions (`.github/workflows/apk.yml`) builds a debug APK on every push to `main` and attaches it to version tags.
+
+- Install the latest APK: https://github.com/BhagattJii/oris/releases/download/v0.1.0/app-debug.apk
+- Release page: https://github.com/BhagattJii/oris/releases/tag/v0.1.0
+- Local build: `npm run apk:sync && cd android && ./gradlew assembleDebug` (Android SDK + Java 21 required)
+
+The APK is a Capacitor wrapper around the same PWA — one codebase, no separate device code. Microphone permission is declared in the Android manifest.
+
 ## Design source
 
 Stitch project: https://stitch.google.com/projects/15108541578013195919
