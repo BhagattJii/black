@@ -8,18 +8,34 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { store, type OrisData, type Settings, type Strictness } from "@/lib/storage"
 import { ScreenHeader } from "@/components/Shell"
+import { APP_VERSION } from "@/lib/version"
+import {
+  checkForUpdate,
+  downloadAndInstall,
+  isNativeApp,
+  openInstallSettings,
+  type UpdateInfo,
+} from "@/lib/updater"
 
 export function MemorySettings({
   data,
   update,
   setSettings,
+  updateInfo,
+  setUpdateInfo,
 }: {
   data: OrisData
   update: (fn: (d: OrisData) => OrisData) => void
   setSettings: (patch: Partial<Settings>) => void
+  updateInfo: UpdateInfo | null
+  setUpdateInfo: (info: UpdateInfo | null) => void
 }) {
   const [editing, setEditing] = useState<{ id: string; label: string; value: string } | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
+  const [checking, setChecking] = useState(false)
+  const [installing, setInstalling] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [notice, setNotice] = useState("")
 
   const downloadBackup = () => {
     const blob = new Blob([store.export()], { type: "application/json" })
@@ -171,6 +187,92 @@ export function MemorySettings({
             checked={data.settings.theme === "dark"}
             onCheckedChange={(checked) => setSettings({ theme: checked ? "dark" : "light" })}
           />
+        </section>
+
+        <section className="ceramic-card space-y-3 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="font-heading text-sm font-semibold">App updates</p>
+              <p className="mono-label mt-1">CURRENT · {APP_VERSION}</p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={checking}
+              onClick={async () => {
+                setChecking(true)
+                setNotice("")
+                const found = await checkForUpdate()
+                setUpdateInfo(found)
+                setNotice(found ? "" : "You are on the latest version.")
+                setChecking(false)
+              }}
+            >
+              {checking ? "Checking…" : "Check now"}
+            </Button>
+          </div>
+
+          {updateInfo ? (
+            <div className="space-y-3 rounded-xl border border-border bg-secondary p-3">
+              <div>
+                <p className="font-heading text-sm font-semibold" style={{ color: "var(--emerald)" }}>
+                  Version {updateInfo.version} available
+                </p>
+                <p className="mono-label mt-1">
+                  {(updateInfo.size / 1048576).toFixed(1)} MB · {isNativeApp() ? "INSTALL HERE" : "WEB PREVIEW"}
+                </p>
+              </div>
+              {installing && (
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                  <div
+                    className="h-full rounded-full transition-all"
+                    style={{ width: `${progress}%`, background: "var(--emerald)" }}
+                  />
+                </div>
+              )}
+              {isNativeApp() ? (
+                <div className="flex flex-col gap-2">
+                  <Button
+                    size="sm"
+                    disabled={installing}
+                    onClick={async () => {
+                      setInstalling(true)
+                      setProgress(0)
+                      setNotice("")
+                      try {
+                        await downloadAndInstall(updateInfo, setProgress)
+                        setNotice("Downloading installed — follow the Android prompt to finish.")
+                      } catch (error) {
+                        setNotice(error instanceof Error ? error.message : "Update failed")
+                      } finally {
+                        setInstalling(false)
+                      }
+                    }}
+                  >
+                    {installing ? `Downloading ${progress}%` : "Download & install"}
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void openInstallSettings().catch((error: unknown) =>
+                        setNotice(error instanceof Error ? error.message : "Could not open settings"),
+                      )
+                    }}
+                    className="text-left text-[12px] text-muted-foreground underline"
+                  >
+                    Allow install permission
+                  </button>
+                </div>
+              ) : (
+                <p className="text-[12px] text-muted-foreground">
+                  Install the APK once; future updates arrive inside the app.
+                </p>
+              )}
+            </div>
+          ) : (
+            <p className="text-[13px] text-muted-foreground">You are up to date.</p>
+          )}
+          {notice && <p className="text-[12px] text-muted-foreground">{notice}</p>}
         </section>
 
         <section className="space-y-2">

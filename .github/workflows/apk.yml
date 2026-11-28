@@ -41,6 +41,8 @@ jobs:
 
       - name: Build web app
         run: npm run build
+        env:
+          VITE_APP_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '0.1.0' }}
 
       - name: Sync Capacitor assets
         run: npx cap sync android

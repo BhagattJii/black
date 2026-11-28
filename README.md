@@ -42,9 +42,19 @@ All data lives in `localStorage` under `oris.v1`. Settings → Backup exports a 
 
 GitHub Actions (`.github/workflows/apk.yml`) builds a debug APK on every push to `main` and attaches it to version tags.
 
-- Install the latest APK: https://github.com/BhagattJii/oris/releases/download/v0.1.0/app-debug.apk
-- Release page: https://github.com/BhagattJii/oris/releases/tag/v0.1.0
+- Install the latest APK: https://github.com/BhagattJii/oris/releases/download/v0.2.0/app-debug.apk
+- Release page: https://github.com/BhagattJii/oris/releases/tag/v0.2.0
 - Local build: `npm run apk:sync && cd android && ./gradlew assembleDebug` (Android SDK + Java 21 required)
+
+### Self-updating app
+
+Install once — after that updates arrive inside the app:
+
+- On launch (and via Settings → App updates) Oris checks the latest GitHub release.
+- When a newer tag exists, the app shows the version and size. **Download & install** fetches the APK, shows progress, and hands it to Android's installer.
+- A native Capacitor plugin (`OrisUpdaterPlugin`) exposes the install intent; `REQUEST_INSTALL_PACKAGES` and a FileProvider path are declared in the Android manifest. If Android asks, use **Allow install permission** to enable "install unknown apps" for Oris.
+- The version embedded in each APK comes from the release tag (`VITE_APP_VERSION`), so no manual version edits are needed.
+- Web/localhost previews show the update card but cannot install APKs.
 
 The APK is a Capacitor wrapper around the same PWA — one codebase, no separate device code. Microphone permission is declared in the Android manifest.
 

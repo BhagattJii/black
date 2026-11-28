@@ -63,6 +63,9 @@ try {
   step("notebook: word auto-saved")
 
   await page.getByRole("button", { name: /Settings/ }).click()
+  await page.getByText("App updates").waitFor()
+  step("settings: self-update section present")
+
   const darkBefore = await page.evaluate(() => document.documentElement.classList.contains("dark"))
   await page.getByRole("switch").click()
   const darkAfter = await page.evaluate(() => document.documentElement.classList.contains("dark"))

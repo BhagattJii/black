@@ -5,10 +5,12 @@ import { VoiceStudio } from "@/screens/VoiceStudio"
 import { Notebook } from "@/screens/Notebook"
 import { MemorySettings } from "@/screens/MemorySettings"
 import { store, type OrisData, type Profile, type Settings } from "@/lib/storage"
+import { checkForUpdate, type UpdateInfo } from "@/lib/updater"
 
 export default function App() {
   const [data, setData] = useState<OrisData>(() => store.get())
   const [screen, setScreen] = useState<Screen>(() => (store.get().profile ? "studio" : "setup"))
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null)
 
   useEffect(() => {
     const onChange = () => setData(store.get())
@@ -19,6 +21,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", data.settings.theme === "dark")
   }, [data.settings.theme])
+
+  useEffect(() => {
+    void checkForUpdate().then(setUpdateInfo)
+  }, [])
 
   const update = useCallback((fn: (d: OrisData) => OrisData) => {
     setData(store.update(fn))
@@ -39,11 +45,22 @@ export default function App() {
       {screen === "setup" && <QuickSetup settings={data.settings} onDone={finishSetup} />}
 
       {screen !== "setup" && screen === "studio" && (
-        <VoiceStudio data={data} update={update} setSettings={setSettings} />
+        <VoiceStudio
+          data={data}
+          update={update}
+          setSettings={setSettings}
+          updateAvailable={!!updateInfo}
+        />
       )}
       {screen !== "setup" && screen === "notebook" && <Notebook data={data} update={update} />}
       {screen !== "setup" && screen === "settings" && (
-        <MemorySettings data={data} update={update} setSettings={setSettings} />
+        <MemorySettings
+          data={data}
+          update={update}
+          setSettings={setSettings}
+          updateInfo={updateInfo}
+          setUpdateInfo={setUpdateInfo}
+        />
       )}
 
       {screen !== "setup" && (

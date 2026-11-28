@@ -21,10 +21,12 @@ export function VoiceStudio({
   data,
   update,
   setSettings,
+  updateAvailable = false,
 }: {
   data: OrisData
   update: (fn: (d: OrisData) => OrisData) => void
   setSettings: (patch: Partial<Settings>) => void
+  updateAvailable?: boolean
 }) {
   const [mode, setMode] = useState<OrbMode>("idle")
   const [transcript, setTranscript] = useState("")
@@ -161,9 +163,12 @@ export function VoiceStudio({
         <Pill className="border-border bg-muted text-muted-foreground">
           <span
             className="size-1.5 rounded-full"
-            style={{ background: mode === "listening" ? "var(--emerald)" : "var(--text-faint)" }}
+            style={{
+              background:
+                updateAvailable || mode === "listening" ? "var(--emerald)" : "var(--text-faint)",
+            }}
           />
-          {mode === "listening" ? "LISTENING" : "LOCAL ONLY"}
+          {updateAvailable ? "UPDATE READY" : mode === "listening" ? "LISTENING" : "LOCAL ONLY"}
         </Pill>
       </header>
 
