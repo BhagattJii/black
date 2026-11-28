@@ -181,9 +181,9 @@ export function VoiceStudio({
               onValueChange={(v) => setSettings({ captions: v as CaptionMode })}
             >
               <TabsList className="h-8 bg-muted">
-                <TabsTrigger value="both" className="mono-label !text-[9px] px-2">Both</TabsTrigger>
-                <TabsTrigger value="english" className="mono-label !text-[9px] px-2">EN</TabsTrigger>
-                <TabsTrigger value="hinglish" className="mono-label !text-[9px] px-2">HIN</TabsTrigger>
+                <TabsTrigger value="both" className="mono-label text-[9px]! px-2">Both</TabsTrigger>
+                <TabsTrigger value="english" className="mono-label text-[9px]! px-2">EN</TabsTrigger>
+                <TabsTrigger value="hinglish" className="mono-label text-[9px]! px-2">HIN</TabsTrigger>
               </TabsList>
             </Tabs>
           </div>

@@ -63,7 +63,7 @@ export function BottomNav({
           )}
         >
           <Icon size={19} strokeWidth={screen === id ? 2.2 : 1.7} />
-          <span className="mono-label !text-[9px]">{label}</span>
+          <span className="mono-label text-[9px]!">{label}</span>
         </button>
       ))}
     </nav>
@@ -78,7 +78,7 @@ export function SetupNav({ onSetup }: { onSetup: () => void }) {
       className="flex min-w-[72px] flex-col items-center gap-1 rounded-xl px-2 py-1.5 text-muted-foreground"
     >
       <UserRoundPlus size={19} strokeWidth={1.7} />
-      <span className="mono-label !text-[9px]">Setup</span>
+      <span className="mono-label text-[9px]!">Setup</span>
     </button>
   )
 }

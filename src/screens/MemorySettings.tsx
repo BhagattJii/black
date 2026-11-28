@@ -85,7 +85,7 @@ export function MemorySettings({
                     />
                   }
                 >
-                  <span className="mono-label !text-[9px]">{item.label}</span>
+                  <span className="mono-label text-[9px]!">{item.label}</span>
                   {item.value}
                   <Pencil size={11} className="text-muted-foreground" />
                 </DialogTrigger>

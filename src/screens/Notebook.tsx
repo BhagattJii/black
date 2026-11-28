@@ -47,7 +47,7 @@ export function Notebook({ data, update }: { data: OrisData; update: (fn: (d: Or
           <div key={label} className="ceramic-card p-3">
             <Icon size={15} className="text-muted-foreground" />
             <p className="mt-2 font-heading text-2xl font-semibold">{value}</p>
-            <p className="mono-label mt-0.5 !text-[9px]">{label}</p>
+            <p className="mono-label mt-0.5 text-[9px]!">{label}</p>
           </div>
         ))}
       </div>
@@ -70,9 +70,9 @@ export function Notebook({ data, update }: { data: OrisData; update: (fn: (d: Or
             <div key={item.id} className="ceramic-card p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="mono-label !text-[9px]">You said</p>
+                  <p className="mono-label text-[9px]!">You said</p>
                   <p className="mt-1 text-[14px] line-through" style={{ color: "var(--mistake)" }}>{item.said}</p>
-                  <p className="mono-label mt-3 !text-[9px]">Better way</p>
+                  <p className="mono-label mt-3 text-[9px]!">Better way</p>
                   <p className="mt-1 font-heading text-[16px] font-semibold" style={{ color: "var(--emerald)" }}>{item.better}</p>
                   <p className="mt-2 text-[12px] text-muted-foreground">{item.note}</p>
                 </div>
