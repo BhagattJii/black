@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Vajrak",
+  "tagline": "English voice companion",
+  "colors": {
+    "light": {
+      "emerald": "#1b7f53",
+      "mistake": "#c93b3b"
+    },
+    "dark": {
+      "emerald": "#3fb27f",
+      "mistake": "#e07a7a"
+    }
+  }
+}

@@ -42,7 +42,7 @@ export function MemorySettings({
     const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
     link.href = url
-    link.download = "oris-backup.json"
+    link.download = "vajrak-backup.json"
     link.click()
     URL.revokeObjectURL(url)
   }
@@ -54,7 +54,7 @@ export function MemorySettings({
       <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-5 pb-8">
         <section>
           <div className="mb-2 flex items-center justify-between">
-            <p className="mono-label">What Oris remembers</p>
+            <p className="mono-label">What Vajrak remembers</p>
             <Dialog>
               <DialogTrigger render={<button type="button" className="flex items-center gap-1 text-[12px] text-muted-foreground" />}>
                 <Plus size={14} /> Add
@@ -302,7 +302,7 @@ export function MemorySettings({
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Reset Oris?</DialogTitle>
+                <DialogTitle>Reset Vajrak?</DialogTitle>
                 <DialogDescription>Profile, memory, mistakes and words will be erased from this device.</DialogDescription>
               </DialogHeader>
               <DialogFooter>

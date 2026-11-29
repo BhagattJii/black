@@ -42,7 +42,7 @@ try {
   await page.getByRole("button", { name: /Start talking/ }).click()
   step("setup: 3 steps completed")
 
-  await page.getByText("Oris · Voice companion").waitFor()
+  await page.getByText("Vajrak · Voice companion").waitFor()
   step("studio: screen loaded")
 
   await page.getByRole("button", { name: /Explain meaning/ }).click()

@@ -1,6 +1,6 @@
 {
   "appId": "com.oris.voice",
-  "appName": "Oris",
+  "appName": "Vajrak",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

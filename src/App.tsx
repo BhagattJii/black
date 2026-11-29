@@ -6,6 +6,7 @@ import { Notebook } from "@/screens/Notebook"
 import { MemorySettings } from "@/screens/MemorySettings"
 import { store, type OrisData, type Profile, type Settings } from "@/lib/storage"
 import { checkForUpdate, type UpdateInfo } from "@/lib/updater"
+import { initBrand } from "@/lib/brand"
 
 export default function App() {
   const [data, setData] = useState<OrisData>(() => store.get())
@@ -24,6 +25,7 @@ export default function App() {
 
   useEffect(() => {
     void checkForUpdate().then(setUpdateInfo)
+    initBrand()
   }, [])
 
   const update = useCallback((fn: (d: OrisData) => OrisData) => {
