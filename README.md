@@ -1,4 +1,4 @@
-# Vajrak
+# Aloud
 
 A free, open-source AI English-speaking voice companion for Indian beginners. No login, no cloud database — everything the app learns stays on the device.
 
@@ -24,14 +24,14 @@ No backend is required to run the local companion. The reply engine in `src/lib/
 
 ## Data & privacy
 
-All data lives in `localStorage` under `vajrak.v1`-compatible storage (key kept as `oris.v1` for upgrade compatibility). Settings → Backup exports JSON; Restore imports it; Reset clears everything. Nothing is uploaded.
+All data lives in `localStorage` under `aloud.v1`-compatible storage (key kept as `oris.v1` for upgrade compatibility). Settings → Backup exports JSON; Restore imports it; Reset clears everything. Nothing is uploaded.
 
 ## Android APK
 
 GitHub Actions (`.github/workflows/apk.yml`) builds a debug APK on every push to `main` and **automatically publishes the next patch release** with the APK attached.
 
-- Install the latest APK: https://github.com/BhagattJii/vajrak/releases/latest/download/app-debug.apk
-- Release page: https://github.com/BhagattJii/vajrak/releases/latest
+- Install the latest APK: https://github.com/BhagattJii/aloud/releases/latest/download/app-debug.apk
+- Release page: https://github.com/BhagattJii/aloud/releases/latest
 - Local build: `npm run apk:sync && cd android && ./gradlew assembleDebug` (Android SDK + Java 21 required)
 
 ### Updates

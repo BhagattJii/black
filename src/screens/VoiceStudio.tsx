@@ -157,7 +157,7 @@ export function VoiceStudio({
     <div className="flex h-full flex-col">
       <header className="flex items-center justify-between px-5 pt-6 pb-2">
         <div>
-          <p className="mono-label" data-brand-name>Vajrak · Voice companion</p>
+          <p className="mono-label" data-brand-name>Aloud · Voice companion</p>
           <p className="mt-1 font-heading text-lg font-semibold">{data.profile?.name ?? "Friend"}</p>
         </div>
         <Pill className="border-border bg-muted text-muted-foreground">

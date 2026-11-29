@@ -1,6 +1,6 @@
 {
-  "name": "Vajrak — English Voice Companion",
-  "short_name": "Vajrak",
+  "name": "Aloud — English Voice Companion",
+  "short_name": "Aloud",
   "description": "A free AI English-speaking friend for Indian beginners. No login, local memory.",
   "start_url": "/",
   "display": "standalone",
