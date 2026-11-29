@@ -8,8 +8,8 @@ interface BrandConfig {
   }
 }
 
-const URL = "https://raw.githubusercontent.com/BhagattJii/aloud/main/public/brand.json"
-const CACHE_KEY = "aloud.brand"
+const URL = "https://raw.githubusercontent.com/BhagattJii/yap/main/public/brand.json"
+const CACHE_KEY = "yap.brand"
 
 function apply(config: BrandConfig) {
   document.title = `${config.name} — Voice companion`
@@ -17,10 +17,10 @@ function apply(config: BrandConfig) {
     element.textContent = `${config.name} · Voice companion`
   })
 
-  let style = document.getElementById("aloud-brand") as HTMLStyleElement | null
+  let style = document.getElementById("yap-brand") as HTMLStyleElement | null
   if (!style) {
     style = document.createElement("style")
-    style.id = "aloud-brand"
+    style.id = "yap-brand"
     document.head.appendChild(style)
   }
   const declarations = (values?: Record<string, string>) =>

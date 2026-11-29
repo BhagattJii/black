@@ -1,6 +1,6 @@
 {
-  "name": "Aloud — English Voice Companion",
-  "short_name": "Aloud",
+  "name": "Yap — English Voice Companion",
+  "short_name": "Yap",
   "description": "A free AI English-speaking friend for Indian beginners. No login, local memory.",
   "start_url": "/",
   "display": "standalone",

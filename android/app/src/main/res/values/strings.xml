@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Aloud</string>
-    <string name="title_activity_main">Aloud</string>
+    <string name="app_name">Yap</string>
+    <string name="title_activity_main">Yap</string>
     <string name="package_name">com.oris.voice</string>
     <string name="custom_url_scheme">com.oris.voice</string>
 </resources>

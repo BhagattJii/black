@@ -1,6 +1,6 @@
 {
   "appId": "com.oris.voice",
-  "appName": "Aloud",
+  "appName": "Yap",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
