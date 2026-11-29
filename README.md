@@ -40,10 +40,10 @@ All data lives in `localStorage` under `oris.v1`. Settings → Backup exports a 
 
 ## Android APK
 
-GitHub Actions (`.github/workflows/apk.yml`) builds a debug APK on every push to `main` and attaches it to version tags.
+GitHub Actions (`.github/workflows/apk.yml`) builds a debug APK on every push to `main` and **automatically publishes the next patch release** with the APK attached. No manual tagging needed.
 
-- Install the latest APK: https://github.com/BhagattJii/oris/releases/download/v0.2.0/app-debug.apk
-- Release page: https://github.com/BhagattJii/oris/releases/tag/v0.2.0
+- Install the latest APK: https://github.com/BhagattJii/oris/releases/latest/download/app-debug.apk
+- Release page: https://github.com/BhagattJii/oris/releases/latest
 - Local build: `npm run apk:sync && cd android && ./gradlew assembleDebug` (Android SDK + Java 21 required)
 
 ### Self-updating app
