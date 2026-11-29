@@ -22,6 +22,9 @@ const context = await browser.newContext({
 })
 const page = await context.newPage()
 
+page.on("response", (response) => {
+  if (response.status() >= 400) console.log(`  HTTP ${response.status()} ${response.url()}`)
+})
 page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`))
 page.on("console", (message) => {
   if (message.type() !== "error") return
